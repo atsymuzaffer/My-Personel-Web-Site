@@ -74,6 +74,10 @@ using (var scope = app.Services.CreateScope())
     if (!(await userManager.GetUsersInRoleAsync("Admin")).Any())
     {
         var initialAdminPassword = Environment.GetEnvironmentVariable("INITIAL_ADMIN_PASSWORD");
+        if (initialAdminPassword is not null &&
+            (initialAdminPassword.Contains('\r') || initialAdminPassword.Contains('\n')))
+            throw new InvalidOperationException("Initial admin could not be created. INITIAL_ADMIN_PASSWORD must not contain line breaks.");
+
         if (string.IsNullOrWhiteSpace(initialAdminPassword))
         {
             app.Logger.LogWarning("Initial admin was not created because INITIAL_ADMIN_PASSWORD is not set.");

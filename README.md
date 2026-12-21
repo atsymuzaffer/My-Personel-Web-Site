@@ -104,7 +104,7 @@ Uygulama, `Admin` rolünde hiç kullanıcı yoksa ve `INITIAL_ADMIN_PASSWORD` ay
 
 - **Admin URL:** `http://localhost:5145/Admin`
 - **İlk giriş e-postası:** `admin@example.com`
-- **İlk giriş şifresi:** `INITIAL_ADMIN_PASSWORD` değeri (en az 8 karakter, büyük ve küçük harf ve rakam içermelidir)
+- **İlk giriş şifresi:** `INITIAL_ADMIN_PASSWORD` değeri (en az 8 karakter, büyük ve küçük harf ve rakam içermeli, satır sonu içermemelidir)
 
 Değişken boşsa veya ayarlanmamışsa uygulama açılır, ancak loga uyarı yazar ve admin hesabını oluşturmaz. Bu durumda değişkeni ayarlayıp uygulamayı yeniden başlatın. Şifre kurallarına uymayan bir değerle hesap oluşturulamaz; uygulama bu durumu başlangıçta hata olarak bildirir.
 
