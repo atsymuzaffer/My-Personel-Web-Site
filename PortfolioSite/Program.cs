@@ -70,20 +70,35 @@ using (var scope = app.Services.CreateScope())
     if (!await roleManager.RoleExistsAsync("Admin"))
         await roleManager.CreateAsync(new IdentityRole("Admin"));
 
-    // Seed default demo admin user ONLY if NO users exist at all in database
-    if (!await userManager.Users.AnyAsync())
+    // Seed the initial admin only if no users are in the Admin role
+    if (!(await userManager.GetUsersInRoleAsync("Admin")).Any())
     {
-        var adminEmail = "admin@example.com";
-        var adminUser = new PortfolioSite.Entities.ApplicationUser
+        var initialAdminPassword = Environment.GetEnvironmentVariable("INITIAL_ADMIN_PASSWORD");
+        if (initialAdminPassword is not null &&
+            (initialAdminPassword.Contains('\r') || initialAdminPassword.Contains('\n')))
+            throw new InvalidOperationException("Initial admin could not be created. INITIAL_ADMIN_PASSWORD must not contain line breaks.");
+
+        if (string.IsNullOrWhiteSpace(initialAdminPassword))
         {
-            UserName = adminEmail,
-            Email = adminEmail,
-            EmailConfirmed = true,
-            MustChangeCredentials = true
-        };
-        var result = await userManager.CreateAsync(adminUser, "Admin@2025!");
-        if (result.Succeeded)
+            app.Logger.LogWarning("Initial admin was not created because INITIAL_ADMIN_PASSWORD is not set.");
+        }
+        else
+        {
+            var adminEmail = "admin@example.com";
+            var adminUser = new PortfolioSite.Entities.ApplicationUser
+            {
+                UserName = adminEmail,
+                Email = adminEmail,
+                EmailConfirmed = true,
+                MustChangeCredentials = true
+            };
+            var result = await userManager.CreateAsync(adminUser, initialAdminPassword);
+            if (!result.Succeeded)
+                throw new InvalidOperationException(
+                    $"Initial admin could not be created. Check INITIAL_ADMIN_PASSWORD and the Identity errors: {string.Join(", ", result.Errors.Select(error => error.Code))}.");
+
             await userManager.AddToRoleAsync(adminUser, "Admin");
+        }
     }
 }
 

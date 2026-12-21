@@ -64,7 +64,7 @@ _Tarih: 2026-08-06_
   dotnet ef migrations add InitialCreate --output-dir Data/Migrations
   dotnet ef database update
   ```
-- **Seed Verisi**: İlk çalıştırmada `SiteProfile`, `SkillCategories` ve `Skills` tabloları otomatik doldurulur. `Admin` rolü ve varsayılan kullanıcı oluşturulur.
+- **Seed Verisi**: İlk çalıştırmada `SiteProfile`, `SkillCategories` ve `Skills` tabloları otomatik doldurulur. `Admin` rolü oluşturulur. İlk admin hesabı yalnızca `Admin` rolünde hiç kullanıcı yoksa ve `INITIAL_ADMIN_PASSWORD` ayarlanmışsa oluşturulur.
 
 ---
 
@@ -79,8 +79,10 @@ Site varsayılan olarak `http://localhost:5145` adresinde açılır.
 
 ### Admin Giriş Bilgileri
 - **Giriş Adresi**: `http://localhost:5145/Admin/Account/Login`
-- **E-posta**: `admin@muzafferatasoy.com`
-- **Şifre**: `Admin@2025!`
+- **İlk giriş e-postası**: `admin@example.com`
+- **İlk giriş şifresi**: Uygulama başlatılmadan önce sunucuda ayarlanan `INITIAL_ADMIN_PASSWORD` ortam değişkeninin değeri.
+
+Değişken ayarlanmamışsa veya boşsa uygulama bir uyarı yazar ve hesabı oluşturmaz. İlk girişte e-posta ve şifre zorunlu kurulum ekranından güncellenir. Ortam değişkeni mevcut hesapların şifresini değiştirmez. Ayrıntılar için [README'deki kurulum adımlarına](../README.md#-ilk-admin-kurulumu) bakın.
 
 ---
 
