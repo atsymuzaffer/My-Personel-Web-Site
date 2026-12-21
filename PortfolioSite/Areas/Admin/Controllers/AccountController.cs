@@ -108,8 +108,14 @@ public class AccountController : Controller
             }
         }
 
-        // 1. Change password from demo password "Admin@2025!" to new password
-        var changePasswordResult = await _userManager.ChangePasswordAsync(user, "Admin@2025!", model.NewPassword);
+        if (await _userManager.CheckPasswordAsync(user, model.NewPassword))
+        {
+            ModelState.AddModelError("NewPassword", "Yeni şifre mevcut şifreden farklı olmalıdır.");
+            return View(model);
+        }
+
+        var resetToken = await _userManager.GeneratePasswordResetTokenAsync(user);
+        var changePasswordResult = await _userManager.ResetPasswordAsync(user, resetToken, model.NewPassword);
         if (!changePasswordResult.Succeeded)
         {
             foreach (var err in changePasswordResult.Errors)

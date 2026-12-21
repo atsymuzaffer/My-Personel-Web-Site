@@ -87,23 +87,29 @@ My-Personel-Web-Site/
    dotnet ef database update
    ```
 
-4. **Uygulamayı Çalıştırın:**
+4. **İlk Admin Şifresini Ayarlayın ve Uygulamayı Çalıştırın:**
+   Yerel kurulumda aşağıdaki Bash komutlarıyla şifreyi gizli olarak girebilirsiniz. Canlı ortamda `INITIAL_ADMIN_PASSWORD` değişkenini uygulamanın çalıştığı sunucu veya konteyner ortamında gizli değer olarak ayarlayın.
    ```bash
+   read -rsp 'İlk admin şifresi: ' INITIAL_ADMIN_PASSWORD
+   echo
+   export INITIAL_ADMIN_PASSWORD
    dotnet run --urls "http://localhost:5145"
    ```
 
 ---
 
-## 🔐 Varsayılan Admin İlk Kurulum Bilgileri
+## 🔐 İlk Admin Kurulumu
 
-Projeyi yerel ortamda test etmek veya ilk kurulumu gerçekleştirmek için varsayılan demo giriş bilgileri:
+Uygulama, veritabanında hiç kullanıcı yoksa ve `INITIAL_ADMIN_PASSWORD` ayarlanmışsa ilk admin hesabını oluşturur:
 
 - **Admin URL:** `http://localhost:5145/Admin`
-- **Demo E-posta:** `admin@example.com`
-- **Demo Şifre:** `Admin@2025!`
+- **İlk giriş e-postası:** `admin@example.com`
+- **İlk giriş şifresi:** `INITIAL_ADMIN_PASSWORD` değeri (en az 8 karakter, büyük ve küçük harf ve rakam içermelidir)
+
+Değişken boşsa veya ayarlanmamışsa uygulama açılır, ancak loga uyarı yazar ve admin hesabını oluşturmaz. Bu durumda değişkeni ayarlayıp uygulamayı yeniden başlatın. Şifre kurallarına uymayan bir değerle hesap oluşturulamaz; uygulama bu durumu başlangıçta hata olarak bildirir.
 
 > [!IMPORTANT]
-> **Zorunlu İlk Kurulum (Initial Setup):** Bu varsayılan bilgiler yalnızca projeyi ilk kez kuran kişilerin erişim sağlayabilmesi içindir. Sistem güvenliği gereği demo bilgilerle yapılan ilk girişte uygulama sizi otomatik olarak **Zorunlu İlk Kurulum (`/Admin/Account/InitialSetup`)** ekranına yönlendirir ve kendi kişisel e-posta ve şifrenizi belirlemenizi şart koşar. Bilgiler değiştirildikten sonra demo hesap kalıcı olarak kapatılır.
+> **Zorunlu İlk Kurulum (Initial Setup):** İlk girişte uygulama sizi **Zorunlu İlk Kurulum (`/Admin/Account/InitialSetup`)** ekranına yönlendirir. Bu ekranda aynı hesabın e-posta adresini ve şifresini güncellersiniz. Hesap oluşturulduktan sonra ortam değişkenini kaldırabilirsiniz; değişkeni değiştirmek mevcut bir hesabın şifresini değiştirmez. Önceki sürümde oluşturulan bir hesap hâlâ eski başlangıç şifresini kullanıyorsa, siteyi yayına açmadan önce şifreyi değiştirin.
 
 ---
 
