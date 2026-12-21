@@ -64,7 +64,7 @@ _Tarih: 2026-08-06_
   dotnet ef migrations add InitialCreate --output-dir Data/Migrations
   dotnet ef database update
   ```
-- **Seed Verisi**: İlk çalıştırmada `SiteProfile`, `SkillCategories` ve `Skills` tabloları otomatik doldurulur. `Admin` rolü oluşturulur. İlk admin hesabı yalnızca veritabanında hiç kullanıcı yoksa ve `INITIAL_ADMIN_PASSWORD` ayarlanmışsa oluşturulur.
+- **Seed Verisi**: İlk çalıştırmada `SiteProfile`, `SkillCategories` ve `Skills` tabloları otomatik doldurulur. `Admin` rolü oluşturulur. İlk admin hesabı yalnızca `Admin` rolünde hiç kullanıcı yoksa ve `INITIAL_ADMIN_PASSWORD` ayarlanmışsa oluşturulur.
 
 ---
 

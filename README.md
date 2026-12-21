@@ -100,7 +100,7 @@ My-Personel-Web-Site/
 
 ## 🔐 İlk Admin Kurulumu
 
-Uygulama, veritabanında hiç kullanıcı yoksa ve `INITIAL_ADMIN_PASSWORD` ayarlanmışsa ilk admin hesabını oluşturur:
+Uygulama, `Admin` rolünde hiç kullanıcı yoksa ve `INITIAL_ADMIN_PASSWORD` ayarlanmışsa ilk admin hesabını oluşturur:
 
 - **Admin URL:** `http://localhost:5145/Admin`
 - **İlk giriş e-postası:** `admin@example.com`

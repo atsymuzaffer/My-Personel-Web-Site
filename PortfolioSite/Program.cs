@@ -70,8 +70,8 @@ using (var scope = app.Services.CreateScope())
     if (!await roleManager.RoleExistsAsync("Admin"))
         await roleManager.CreateAsync(new IdentityRole("Admin"));
 
-    // Seed the initial admin only if the database has no users
-    if (!await userManager.Users.AnyAsync())
+    // Seed the initial admin only if no users are in the Admin role
+    if (!(await userManager.GetUsersInRoleAsync("Admin")).Any())
     {
         var initialAdminPassword = Environment.GetEnvironmentVariable("INITIAL_ADMIN_PASSWORD");
         if (string.IsNullOrWhiteSpace(initialAdminPassword))
